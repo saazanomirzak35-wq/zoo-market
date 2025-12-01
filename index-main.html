@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>ZooMarket</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #F5F5F5;
+      color: #333;
+    }
+
+ /* Header */
+    header {
+      background: #fff;
+      padding: 18px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    nav a {
+      margin: 0 15px;
+      font-size: 16px;
+      text-decoration: none;
+      color: #333;
+    }
+
+    nav a.active {
+      font-weight: bold;
+      color: #000;
+    }
+
+
+    .hero {
+      background-color: #DCE9F9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 40px 100px;
+    }
+
+    .hero-text {
+      max-width: 50%;
+    }
+
+    .hero-text h2 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .hero-text p {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #444;
+    }
+
+    .hero button {
+      margin-top: 20px;
+      background-color: #555;
+      color: white;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    .hero img {
+      width: 260px;
+      height: 260px;
+      border-radius: 45%;
+      object-fit: cover;
+    }
+
+    .products {
+      text-align: center;
+      margin: 50px 0 20px;
+    }
+
+    .product-grid {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+      padding: 0 60px;
+    }
+
+    .product {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      width: 180px;
+      padding: 15px;
+      text-align: center;
+    }
+
+    .product img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .product h3 {
+      font-size: 14px;
+      margin: 10px 0 5px;
+    }
+
+    .product p {
+      color: #888;
+      font-size: 13px;
+    }
+
+    .product button {
+      margin-top: 8px;
+      background-color: #555;
+      color: white;
+      border: none;
+      padding: 5px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .features {
+      display: flex;
+      justify-content: center;
+      gap: 50px;
+      margin: 60px 0;
+    }
+
+    .feature {
+      text-align: center;
+      width: 150px;
+    }
+
+    footer {
+      background-color: #EAEAEA;
+      padding: 30px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+
+.contact-card {
+    width: 900px;
+    margin: 0 auto;
+    padding: 25px;
+    border-radius: 12px;
+    background: #f9f9f9;
+    border: 1px solid #e5e5e5;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.contact-item img {
+    width: 22px;
+    height: 22px;
+    opacity: 0.85;
+}
+
+.contact-item p {
+    margin: 0;
+    font-size: 15px;
+    color: #333;
+}
+.about-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+    .catalog-btn {
+      margin-top: 10px;
+      background-color: #555;
+      color: white;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+.features {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  margin: 60px 0;
+}
+
+.feature {
+  text-align: center;
+  width: 150px;
+}
+
+.feature img {
+  width: 80px;       
+  height: 80px;      
+  object-fit: contain; 
+  margin-bottom: 10px; 
+}
+
+.cart-icon {
+    position: relative;
+    display: inline-block;
+}
+
+.cart-icon img {
+    width: 26px;
+}
+
+#cart-count {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: #ff4d4d;
+    color: white;
+    border-radius: 50%;
+    font-size: 13px;
+    padding: 2px 6px;
+}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🐾 ZooMarket</div>
+
+  <nav>
+    <a href="#" class="active">Главная</a>
+    <a href="index3.html" class ="register-btn">Каталог</a>
+    <a href="about.html" class ="register-btn">О нас</a>
+<a href="account.html">Аккаунт</a>
+    <a href="delivery-payment.html" class ="register-btn">Доставка</a>
+<a href="cart.html" class="cart-icon">
+    <img src="C:\Users\Саяжан\Desktop\code capstone\free-icon-basket-7087821.png" alt=>
+    <span id="cart-count">0</span>
+</a>
+  </nav>
+
+
+</header>
+  <section class="hero">
+    <div class="hero-text">
+      <h2>Всё для ваших любимых животных</h2>
+      <p>Качественные корма и аксессуары для собак, кошек и других животных. 
+      Доставка по всему Казахстану!</p>
+<a href="index3.html" class="register-btn submit-btn">
+</a>
+<button class="submit-btn" onclick="window.location.href='index3.html'">
+    Каталог
+</button>
+    </div>
+    <img src="photo_2025-09-21_21-18-04.jpg" alt="Щенок">
+  </section>
+
+  <section class="products">
+    <h2>Популярные продукты</h2>
+
+    <div class="product-grid">
+      <div class="product">
+        <img src="D:\Telegram Desktop\photo_2025-11-26_13-28-49.jpg" alt="Корм 1">
+      <button class="submit-btn" onclick="window.location.href='cats.html'">
+    Кошачья еда
+</button>  
+      </div>
+      <div class="product">
+        <img src="D:\Telegram Desktop\photo_2025-11-26_13-28-29.jpg" alt="Корм 2">
+        </button>  <button class="submit-btn" onclick="window.location.href='hamster.html'">
+    Еда для хомяков
+</button>
+      </div>
+      <div class="product">
+        <img src="D:\Telegram Desktop\photo_2025-11-26_13-27-56.jpg" alt="Корм 3">
+        
+    <button class="submit-btn" onclick="window.location.href='fish.html'">
+    Рыбы
+</button>
+
+ 
+      </div>
+      <div class="product">
+        <img src="D:\Telegram Desktop\photo_2025-11-26_13-26-09.jpg" alt="Корм 4">
+        <button class="submit-btn" onclick="window.location.href='dogs.html'">
+    Корм для собак
+</button>
+
+      </div>
+    </div>
+    <button class="submit-btn" onclick="window.location.href='index3.html'">
+    Каталог
+</button>
+  </section>
+
+  <section class="features">
+    <div class="feature">
+      <img src="C:\Users\Саяжан\Desktop\code capstone\free-icon-fast-delivery-9725731.png" alt="доставка">
+      <p>Быстрая доставка</p>
+    </div>
+    <div class="feature">
+         <img src="C:\Users\Саяжан\Desktop\code capstone\free-icon-product-value-13416023.png" alt="продукт">
+      <p>Качественный продукт</p>
+    </div>
+    <div class="feature">
+      <img src="C:\Users\Саяжан\Desktop\code capstone\free-icon-low-price-17216552.png" alt="служба">
+      <p>Разумная цена</p>
+    </div>
+  </section>
+
+<div class="contact-card">
+
+
+
+    <div class="contact-item">
+        <img src="C:\Users\Саяжан\Desktop\code capstone\free-icon-call-8386041.png" alt="">
+        <p>Телефон: +7 (778) 573-80-16</p>
+    </div>
+
+    <div class="contact-item">
+        <img src="C:\Users\Саяжан\Desktop\code capstone\free-icon-email-6773064.png" alt="">
+        <p>Email: info@zoomarket.kz</p>
+    </div>
+
+    <div class="contact-item">
+        <img src="C:\Users\Саяжан\Desktop\code capstone\free-icon-location-535239.png" alt="">
+        <p>Адрес: г. Алматы</p>
+    </div>
+
+    <div class="contact-item">
+        <img src="C:\Users\Саяжан\Desktop\code capstone\free-icon-time-3777745.png" alt="">
+        <p>Часы работы: 9:00 – 20:00</p>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>ZooMarket — Оплата и доставка</title>
+  <style>
+    body { margin:0; font-family:Arial,sans-serif; background:#F5F5F5; color:#333; }
+    header { background:#fff; padding:18px 60px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #ddd; }
+    .logo { font-size:26px; font-weight:bold; display:flex; align-items:center; gap:6px; }
+    nav a { margin:0 15px; font-size:16px; text-decoration:none; color:#333; }
+    nav a.active { font-weight:bold; color:#000; }
+    .section { display:flex; flex-direction:column; align-items:center; padding:40px 20px; gap:25px; }
+    .card { background:#E7F0FA; width:90%; max-width:700px; padding:25px; border-radius:20px; box-shadow:0 4px 8px rgba(0,0,0,0.1); }
+    .card h2 { margin-bottom:15px; color:#1e40af; }
+    .form-group { margin-bottom:15px; width:100%; }
+    .form-group label { font-weight:600; display:block; margin-bottom:5px; }
+    .form-group input, .form-group select { width:100%; padding:12px; border-radius:10px; border:1px solid #ccc; font-size:16px; }
+    .btn-submit { margin-top:20px; width:100%; padding:15px; font-size:18px; background-color:#2563eb; color:white; border:none; border-radius:12px; cursor:pointer; transition:0.3s; }
+    .btn-submit:hover { background-color:#1d4ed8; }
+    .radio-group { display:flex; gap:20px; margin-top:10px; }
+    .radio-group label { font-weight:500; }
+.cart-icon {
+    position: relative;
+    display: inline-block;
+}
+
+.cart-icon img {
+    width: 26px;
+}
+
+#cart-count {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: #ff4d4d;
+    color: white;
+    border-radius: 50%;
+    font-size: 13px;
+    padding: 2px 6px;
+}
+.catalog-wrapper {
+    width: 100%;
+    background: #E7F0FA;
+    padding: 50px 0;
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+ <div class="logo">🐾 ZooMarket</div>
+ <nav>
+   <a href="index-main.html">Главная</a>
+   <a href="index3.html">Каталог</a>
+   <a href="about.html">О нас</a>
+   <a href="#" class="active">Доставка</a>
+      <a href="cart.html" class="cart-icon">
+    <img src="C:\Users\Саяжан\Desktop\code capstone\free-icon-basket-7087821.png" alt=>
+    <span id="cart-count">0</span>
+</a>
+ </nav>
+</header>
+
+<div class="section">
+
+  <!-- ДОСТАВКА -->
+  <div class="card">
+    <h2>Доставка</h2>
+    <div class="form-group">
+      <label>Город:</label>
+      <select id="city" required>
+        <option value="">Выберите город</option>
+        <option value="Алматы">Алматы</option>
+        <option value="Астана">Астана</option>
+        <option value="Шымкент">Шымкент</option>
+        <option value="Ақтөбе">Ақтөбе</option>
+        <option value="Қарағанды">Қарағанды</option>
+        <option value="Тараз">Тараз</option>
+        <option value="Павлодар">Павлодар</option>
+        <option value="Өскемен">Өскемен</option>
+        <option value="Семей">Семей</option>
+        <option value="Атырау">Атырау</option>
+        <option value="Ақтау">Ақтау</option>
+        <option value="Қызылорда">Қызылорда</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Адрес доставки</label>
+      <input type="text" id="address" placeholder="Улица, дом, квартира" required>
+    </div>
+
+    <div class="form-group">
+      <label>Тип доставки</label>
+      <select id="deliveryType">
+        <option value="Курьером (1–2 дня)">Курьером (1–2 дня)</option>
+        <option value="Самовывоз">Самовывоз</option>
+        <option value="Доставка в регионы (3–5 дней)">Доставка в регионы (3–5 дней)</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- ОПЛАТА -->
+  <div class="card">
+    <h2>Оплата</h2>
+
+    <div class="form-group">
+      <label>Тип оплаты</label>
+      <div class="radio-group">
+        <label><input type="radio" name="payment" value="cash" checked> Наличными</label>
+        <label><input type="radio" name="payment" value="card"> Картой</label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Имя на карте</label>
+      <input type="text" id="cardName" placeholder="Введите имя как на карте">
+    </div>
+
+    <div class="form-group">
+      <label>Номер карты</label>
+      <input type="text" id="cardNumber" placeholder="0000 0000 0000 0000" maxlength="19">
+    </div>
+
+    <div class="form-group">
+      <label>Срок действия</label>
+      <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5">
+    </div>
+
+    <div class="form-group">
+      <label>CVV</label>
+      <input type="password" id="cardCVV" placeholder="***" maxlength="3">
+    </div>
+
+    <button class="btn-submit" id="confirmOrder">Подтвердить заказ</button>
+  </div>
+</div>
+
+<script>
+document.getElementById("confirmOrder").addEventListener("click", function() {
+    const user = JSON.parse(localStorage.getItem("user"));
+    if(!user){ alert("Сначала зарегистрируйтесь!"); window.location.href="register.html"; return; }
+
+    const city = document.getElementById("city").value;
+    const address = document.getElementById("address").value;
+    const deliveryType = document.getElementById("deliveryType").value;
+    const paymentMethod = document.querySelector("input[name='payment']:checked").value;
+    const cardNumber = document.getElementById("cardNumber").value;
+
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    if(cart.length === 0){ alert("Ваша корзина пуста!"); return; }
+
+    const total = cart.reduce((sum, item) => sum + parseInt(item.price.replace(/\s|₸/g,'')), 0);
+
+    const orders = JSON.parse(localStorage.getItem("orders")) || [];
+    orders.push({
+        cart,
+        city,
+        address,
+        deliveryType,
+        paymentMethod,
+        payment: {cardNumber},
+        total,
+        date: new Date().toLocaleString()
+    });
+    localStorage.setItem("orders", JSON.stringify(orders));
+    localStorage.removeItem("cart");
+    alert("Заказ успешно оформлен!");
+    window.location.href = "account.html";
+});
+</script>
+</body>
+</html>

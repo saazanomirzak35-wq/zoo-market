@@ -1,0 +1,364 @@
+   <!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <title>ZooMarket – Каталог</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #F5F5F7;
+    }
+
+ /* Header */
+    header {
+      background: #fff;
+      padding: 18px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    nav a {
+      margin: 0 15px;
+      font-size: 16px;
+      text-decoration: none;
+      color: #333;
+    }
+
+    nav a.active {
+      font-weight: bold;
+      color: #000;
+    }
+
+    /* Category buttons */
+    .categories {
+      margin: 40px auto;
+      width: 85%;
+      display: flex;
+      gap: 12px;
+    }
+    .categories button {
+      padding: 10px 20px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid #ccc;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    .categories button.active {
+      background: #000;
+      color: #fff;
+    }
+
+    /* Product Grid */
+    .grid {
+      width: 85%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+   /* Fade-out animation */
+.hide {
+  display: none !important;
+}
+    .card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+    }
+
+    .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #28c63f;
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .card-content {
+      padding: 18px;
+    }
+
+    .title {
+      font-size: 17px;
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #000;
+    }
+
+    .category {
+      color: #666;
+      font-size: 14px;
+    }
+
+    .card-footer {
+      margin-top: 12px;
+      font-size: 18px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .basket {
+      padding: 10px 16px;
+      background: #111;
+      color: #fff;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 70px;
+      background: #fff;
+      padding: 50px 60px;
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid #ddd;
+    }
+
+    footer h3 {
+      font-size: 20px;
+    }
+
+    footer p {
+      color: #555;
+      margin: 6px 0;
+    }
+
+    .copyright {
+      text-align: center;
+      padding: 20px;
+      background: #fff;
+      color: #666;
+      font-size: 14px;
+    }
+.cart-icon {
+    position: relative;
+    display: inline-block;
+}
+
+.cart-icon img {
+    width: 26px;
+}
+
+#cart-count {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: #ff4d4d;
+    color: white;
+    border-radius: 50%;
+    font-size: 13px;
+    padding: 2px 6px;
+}
+.catalog-wrapper {
+    width: 100%;
+    background: #E7F0FA;
+    padding: 50px 0;
+}
+  </style>
+</head>
+<body>
+<header>
+ <div class="logo">🐾 ZooMarket</div>
+
+  <nav>
+    <a href="index-main.html" class="register-btn">Главная</a>
+    <a href="#" class="active">Каталог</a>
+  <a href="about.html" class="register-btn">О нас</a>
+<a href="account.html">Аккаунт</a>
+    <a href="delivery-payment.html" class ="register-btn">Доставка</a>
+ 
+<a href="cart.html" class="cart-icon">
+    <img src="C:\Users\Саяжан\Desktop\code capstone\free-icon-basket-7087821.png" alt=>
+    <span id="cart-count">0</span>
+</a>
+  </nav>
+
+</header>
+
+
+<div class="catalog-wrapper">
+</header>
+
+
+<div class="categories">
+     <button class="submit-btn" onclick="window.location.href='index3.html'">
+    Все товары
+</button>
+<button class="submit-btn" onclick="window.location.href='dogs.html'">
+    Собаки
+</button>
+    <button class="submit-btn" onclick="window.location.href='cats.html'">
+    Кошки
+</button>  
+<button class="submit-btn" onclick="window.location.href='hamster.html'">
+    Хомяки
+</button>
+    <button class="submit-btn" onclick="window.location.href='fish.html'">
+    Рыбы
+</button>
+</div>
+
+<!-- PRODUCT GRID -->
+<div class="catalog-wrapper">
+<div class="grid">
+  
+  <!--  fish product -->
+  <div class="card" data-category="fish">
+    <div style="position:relative;">
+      <span class="badge">в наличии</span>
+      <img src="C:\Users\Саяжан\Desktop\code capstone\image 20.png">
+    </div>
+    <div class="card-content">
+      <div class="title">корм для рыб “tetra ”</div>
+      <div class="category">состав: рыбную муку, растительные белки (соевый, гороховый), злаки (пшеница, кукуруза), рыбий жир, а также витаминно-минеральные премиксы</div>
+   <p>1948 ₸</p>
+        <button>В корзину</button>
+    </div>
+  </div>
+
+  <!--  product -->
+  <div class="card" data-category="fish">
+    <div style="position:relative;">
+      <span class="badge">в наличии</span>
+      <img src="C:\Users\Саяжан\Desktop\code capstone\image 30.png">
+    </div>
+    <div class="card-content">
+      <div class="title">Универсал</div>
+      <div class="category">Состав
+- Протеин - 48%
+- Жир - 7%
+- Клетчатка - 5,2%
+- Влажность - 10%</div>
+   <p>400 ₸</p>
+        <button>В корзину</button>
+    </div>
+  </div>
+
+   <!-- all product -->
+  <div class="card" data-category="fish">
+    <div style="position:relative;">
+      <span class="badge">в наличии</span>
+      <img src="C:\Users\Саяжан\Desktop\code capstone\image 31.png">
+    </div>
+    <div class="card-content">
+      <div class="title">Аквариум Newa Hobby NH</div>
+      <div class="category">30 л с филтьром, крышкой, подсветкой и
+ LED освещением</div>
+   <p>52 602 ₸</p>
+        <button>В корзину</button>
+    </div>
+  </div>
+
+  <!-- all product -->
+  <div class="card" data-category="fish">
+    <div style="position:relative;">
+      <span class="badge">в наличии</span>
+      <img src="C:\Users\Саяжан\Desktop\code capstone\image 32.png">
+    </div>
+    <div class="card-content">
+      <div class="title">Аквариум Xiaomi</div>
+      <div class="category">8 л, весь 2.6кгм</div>
+   <p>32 622 ₸</p>
+        <button>В корзину</button>
+    </div>
+  </div>
+
+
+  <!-- all product -->
+  <div class="card" data-category="fish">
+    <div style="position:relative;">
+      <span class="badge">в наличии</span>
+      <img src="C:\Users\Саяжан\Desktop\code capstone\image 33.png">
+    </div>
+    <div class="card-content">
+      <div class="title">Аквариум для рыбок 
+          круглый</div>
+      <div class="category">маленький 800мл</div>
+   <p>3370 ₸</p>
+        <button>В корзину</button>
+    </div>
+  </div>
+ 
+
+
+</div>
+
+<script>
+  const buttons = document.querySelectorAll(".categories button");
+  const cards = document.querySelectorAll(".card");
+
+  buttons.forEach(btn => {
+    btn.addEventListener("click", () => {
+
+      document.querySelector(".categories button.active")?.classList.remove("active");
+      btn.classList.add("active");
+
+      const filter = btn.dataset.filter;
+
+      cards.forEach(card => {
+        const category = card.dataset.category;
+
+        if (filter === "all" || filter === category) {
+          card.classList.remove("hide");
+        } else {
+          card.classList.add("hide");
+        }
+      });
+    });
+  });
+</script>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <h3>ZooMarket туралы</h3>
+    <p>Сүйікті жануарларыңызға арналған сапалы тауарлар мен қызметтері бар сенімді дүкен.</p>
+  </div>
+
+  <div>
+    <h3>Байланыс</h3>
+    <p>+7 (777) 123-45-67</p>
+    <p>info@zoomarket.kz</p>
+    <p>Алматы қ., Абай даңғ. 123</p>
+  </div>
+
+  <div>
+    <h3>Жұмыс уақыты</h3>
+    <p>Дүйсенбі – Жұма: 9:00 – 20:00</p>
+    <p>Сенбі – Жексенбі: 10:00 – 18:00</p>
+  </div>
+</footer>
+
+<div class="copyright">
+  © 2025 ZooMarket. Барлық құқықтар қорғалған.
+</div>
+
+</body>
+</html>
+
+<body>

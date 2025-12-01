@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Ваш аккаунт — ZooMarket</title>
+  <style>
+    body { margin:0; font-family:Arial,sans-serif; background:#F5F5F7; color:#333; }
+    header { background:#fff; padding:18px 60px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #ddd; }
+    .logo { font-size:26px; font-weight:bold; display:flex; align-items:center; gap:6px; }
+    nav a { margin:0 15px; font-size:16px; text-decoration:none; color:#333; }
+    nav a.active { font-weight:bold; color:#000; }
+    .account-card { background:#e6f0ff; width:90%; max-width:600px; margin:40px auto 20px auto; padding:30px; border-radius:20px; box-shadow:0 4px 10px rgba(0,0,0,0.1); text-align:center; }
+    .avatar { width:110px; height:110px; background:#4c89ff; color:white; font-size:48px; border-radius:50%; display:flex; justify-content:center; align-items:center; margin:0 auto 20px auto; }
+    .logout-btn { margin-top:20px; padding:12px 20px; border:none; background:#ff4d4d; color:white; font-size:16px; border-radius:10px; cursor:pointer; }
+    .orders { max-width:900px; margin:20px auto; }
+    .order-card { background:#E7F0FA; padding:20px; border-radius:15px; margin-bottom:15px; }
+    .order-card h3 { margin:0 0 10px 0; color:#1e40af; }
+    .order-item { display:flex; justify-content:space-between; margin-bottom:5px; }
+.cart-icon {
+    position: relative;
+    display: inline-block;
+}
+
+.cart-icon img {
+    width: 26px;
+}
+
+#cart-count {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: #ff4d4d;
+    color: white;
+    border-radius: 50%;
+    font-size: 13px;
+    padding: 2px 6px;
+}
+.catalog-wrapper {
+    width: 100%;
+    background: #E7F0FA;
+    padding: 50px 0;
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+ <div class="logo">🐾 ZooMarket</div>
+ <nav>
+   <a href="index-main.html">Главная</a>
+   <a href="index3.html">Каталог</a>
+   <a href="about.html">О нас</a>
+   <a href="account.html" class="active">Аккаунт</a>
+   <a href="delivery-payment.html">Доставка</a>
+   <a href="cart.html" class="cart-icon">
+    <img src="C:\Users\Саяжан\Desktop\code capstone\free-icon-basket-7087821.png" alt=>
+    <span id="cart-count">0</span>
+</a>
+ </nav>
+</header>
+
+<div class="account-card">
+  <div class="avatar" id="avatar">U</div>
+  <h2 id="fullname">Имя</h2>
+  <p id="email"></p>
+  <p id="phone"></p>
+  <p id="address"></p>
+  <p id="city"></p>
+  <button class="logout-btn" onclick="logout()">Выйти</button>
+</div>
+
+<h2 style="text-align:center;">История заказов</h2>
+<div class="orders" id="orders"></div>
+
+<script>
+const user = JSON.parse(localStorage.getItem("user"));
+if(!user){ alert("Сначала зарегистрируйтесь!"); window.location.href="register.html"; }
+
+document.getElementById("fullname").textContent = user.fullname;
+document.getElementById("email").textContent = "Email: "+user.email;
+document.getElementById("phone").textContent = "Телефон: "+user.phone;
+document.getElementById("address").textContent = "Адрес: "+user.address;
+document.getElementById("city").textContent = "Город: "+user.city;
+document.getElementById("avatar").textContent = user.fullname.charAt(0).toUpperCase();
+
+function logout(){ localStorage.removeItem("user"); window.location.href="index-main.html"; }
+
+const orders = JSON.parse(localStorage.getItem("orders")) || [];
+const ordersDiv = document.getElementById("orders");
+
+if(orders.length===0){
+  ordersDiv.innerHTML = "<p style='text-align:center;'>У вас пока нет заказов 😔</p>";
+} else {
+  orders.forEach((order, idx)=>{
+    const div = document.createElement("div");
+    div.className = "order-card";
+    div.innerHTML = `
+      <h3>Заказ #${idx+1} — ${order.date}</h3>
+      <p><strong>Город:</strong> ${order.city}, <strong>Адрес:</strong> ${order.address}</p>
+      <p><strong>Доставка:</strong> ${order.deliveryType}, <strong>Оплата:</strong> ${order.paymentMethod}</p>
+      <div>
+        ${order.cart.map(item => `
+          <div class="order-item">
+            <span>${item.title} x${item.quantity || 1}</span>
+            <span>${item.price}</span>
+          </div>
+        `).join('')}
+      </div>
+      <p style="text-align:right;"><strong>Итого:</strong> ${order.total.toLocaleString()} ₸</p>
+    `;
+    ordersDiv.appendChild(div);
+  });
+}
+</script>
+</body>
+</html>

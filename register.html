@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация — ZooMarket</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+    <header class="header">
+        <div class="logo-section">
+            <img src="photo_2025-09-21_21-18-04.jpg" alt="ZooMarket Logo" class="oval-photo">
+            <h1>ZooMarket</h1>
+        </div>
+
+    </header>
+
+    <main class="container">
+        <h2>Тіркелу үшін форманы толтырыңыз:</h2>
+
+       <form class="register-form" id="registerForm">
+
+    <div class="form-row">
+        <label>Аты жөніңіз:</label>
+        <input type="text" placeholder="аты жөніңізді жазыңыз" name="fullname" required autocomplete="name">
+
+        <label>Телефон:</label>
+        <input type="tel" placeholder="+7..." name="phone" required autocomplete="tel">
+    </div>
+
+    <div class="form-row">
+        <label>Email:</label>
+        <input type="email" placeholder="example@mail.com" name="email" required autocomplete="email">
+
+        <label>Адрес:</label>
+        <input type="text" placeholder="көше, үй" name="address" required autocomplete="text">
+    </div>
+
+    <div class="form-row">
+        <label>Қала:</label>
+<select name="city" required>
+    <option value="">Қалаңызды таңдаңыз</option>
+    <option value="Алматы">Алматы</option>
+    <option value="Астана">Астана</option>
+    <option value="Шымкент">Шымкент</option>
+    <option value="Ақтөбе">Ақтөбе</option>
+    <option value="Қарағанды">Қарағанды</option>
+    <option value="Тараз">Тараз</option>
+    <option value="Павлодар">Павлодар</option>
+    <option value="Өскемен">Өскемен</option>
+    <option value="Семей">Семей</option>
+    <option value="Атырау">Атырау</option>
+    <option value="Ақтау">Ақтау</option>
+    <option value="Қызылорда">Қызылорда</option>
+</select>
+
+
+        <label>Құпиясөз:</label>
+        <input type="password" placeholder="Құпиясөзді жазыңыз" name="password" required autocomplete="new-password">
+    </div>
+
+    <div class="form-row">
+        <label>Құпиясөзді қайта жазыңыз:</label>
+        <input type="password" placeholder="Құпиясөзді қайта жазыңыз" name="password2" required autocomplete="new-password">
+    </div>
+
+<button type="submit" class="submit-btn">Жіберу</button>
+
+</form>
+
+
+<p id="error-message" style="color:red; display:none; margin-top:10px;">
+    Вы не заполнили все поля!
+</p>
+<script>
+const form = document.getElementById('registerForm');
+const errorMsg = document.getElementById('error-message');
+
+form.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    let valid = true;
+
+    // Проверка всех required полей
+    form.querySelectorAll('input[required], select[required]').forEach(input => {
+        if (!input.value.trim()) valid = false;
+    });
+
+    if (!valid) {
+        errorMsg.style.display = 'block';
+        return;
+    }
+
+    errorMsg.style.display = 'none';
+
+    // Проверка совпадения паролей
+    const pass = form.password.value;
+    const pass2 = form.password2.value;
+
+    if (pass !== pass2) {
+        alert("Құпиясөздер сәйкес емес!");
+        return;
+    }
+
+    // Сохраняем данные
+    const user = {
+        fullname: form.fullname.value,
+        phone: form.phone.value,
+        email: form.email.value,
+        address: form.address.value,
+        city: form.city.value,
+        password: form.password.value
+    };
+
+    localStorage.setItem("user", JSON.stringify(user));
+
+    alert("Тіркелу сәтті өтті!");
+    window.location.assign("index-main.html");
+});
+</script>
+
+
+</main>
+</body>
+</html>
+
